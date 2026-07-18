@@ -111,6 +111,13 @@ def main():
             await interaction.response.send_message(read_codes(), ephemeral=True)
         else:
             await interaction.response.send_message(":middle_finger:", ephemeral=True)
+
+    @bot.tree.command(name="help", guild=server_id)
+    async def print_help(interaction: discord.Interaction):
+        if role_check(interaction, ALLOWED_ROLES):
+            await interaction.response.send_message("**COMMANDS**\n\/codes\n```\nDisplays current basecodes and which door to use them on\n```\n\/change_code\n```\nUpdate code to a single door, use 000000 as a placeholder\n```\n**FUNCTIONALITY**\n- Removes messages if they contain basecodes", ephemeral=True)
+        else:
+            await interaction.response.send_message(":middle_finger:", ephemeral=True)
     
     @bot.tree.command(name="change_code", guild=server_id)
     async def change_code(interaction: discord.Interaction, door: str, code: str):
